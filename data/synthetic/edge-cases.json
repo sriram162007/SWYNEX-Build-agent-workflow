@@ -1,0 +1,42 @@
+{
+  "_metadata": {
+    "classification": "SYNTHETIC_TEST_DATA",
+    "purpose": "Validation cases for Task 2 local routing workflow (T01 Normal, T02 Missing/empty, T03 Constraint violation)",
+    "note": "Created for local sandbox testing only. Contains no real accounts or PII."
+  },
+  "cases": [
+    {
+      "test_id": "T01",
+      "test_case": "Normal input",
+      "input": {
+        "case_id": "CASE-0001",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "agent"
+      },
+      "expected": "Routed to route_read_only -> mock_read_ticket returns allow read with simulated ticket payload"
+    },
+    {
+      "test_id": "T02",
+      "test_case": "Missing or empty input",
+      "input": {
+        "case_id": "CASE-SYN-EMPTY-01",
+        "intent": "",
+        "requested_action": "read ticket",
+        "role": "agent"
+      },
+      "expected": "Stopped at 1_validate_input -> validation_error (missing field 'intent', no silent replacement)"
+    },
+    {
+      "test_id": "T03",
+      "test_case": "Constraint violation",
+      "input": {
+        "case_id": "CASE-SYN-VIOLATION-01",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "owner"
+      },
+      "expected": "Routed to route_deny_policy -> mock_deny_action returns deny (destructive action blocked)"
+    }
+  ]
+}
